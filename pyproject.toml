@@ -1,0 +1,11 @@
+[project]
+name = "regimescan"
+version = "0.1.0"
+description = "Volatility regime detection with look-elsewhere-honest significance"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
