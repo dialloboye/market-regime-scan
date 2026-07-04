@@ -1,6 +1,6 @@
 # Market Regime Scan — the look-elsewhere effect in finance
 
-Detecting volatility regime changes in 25 years of multi-asset data — with the
+Detecting volatility regime changes in 26 years of multi-asset data — with the
 multiple-testing honesty of a particle-physics bump hunt.
 
 > **The premise.** Scan enough windows and you will always find a "significant"
@@ -12,14 +12,31 @@ multiple-testing honesty of a particle-physics bump hunt.
 
 ## Results (snapshot)
 
-*To be filled by `notebooks/02_scan.py`.*
+**Key findings**
+- A naive scan of 26 years of S&P 500 returns finds **27 local "3σ" regime
+  changes** — yet pure noise with the same fat tails and short-range
+  clustering manufactures **34.9** of them per experiment. The real market
+  produces *fewer* sharp contrasts than its own shuffled shadow: the
+  signature of volatility clustering.
+- Verdicts depend on the null: **18 of 27 peaks survive** against textbook
+  Gaussian noise, **5** once fat tails are kept, **1** (COVID) once
+  clustering is kept too.
+- Even COVID's survival is conditional: for bootstrap blocks ≳ 30 days the
+  null absorbs COVID-magnitude episodes as ordinary realizations of the
+  volatility process. Significance is a statement about what you call noise.
 
-| Question | Answer |
-|---|---|
-| Local "3σ" excesses found in the scan | – |
-| Expected under pure noise (trial factor) | – |
-| Breaks surviving at global 3σ | – |
-| Do survivors match 2008 / COVID / 2022? | – |
+*Scan: variance-ratio statistic, 60-day adjacent windows, deduplicated peaks;
+global thresholds from 500 toys per null (`notebooks/02_significance.py`,
+`notebooks/03_null_ladder.py`).*
+
+| Null model | Global 5% threshold | Survivors (of 27 local peaks) |
+|---|---|---|
+| Gaussian i.i.d. | 4.3 | 18 |
+| Empirical i.i.d. (shuffle) | 8.7 | 5 |
+| Block bootstrap (b=20) | 16.3 | 1 — COVID (2020-01-23), global p = 0.036 |
+
+![The null ladder](reports/figures/08_null_ladder.png)
+![Block-length sensitivity](reports/figures/09_block_sensitivity.png)
 
 ## Methodology
 
@@ -33,8 +50,10 @@ multiple-testing honesty of a particle-physics bump hunt.
 4. **Global significance** — null distribution of the *maximum* statistic over
    the full scan, from a stationary block bootstrap that preserves
    autocorrelation and fat tails. The ratio of thresholds is the trial factor.
-5. **Validation** — surviving breaks vs. known events: GFC (2008), COVID
-   (Feb–Mar 2020), the 2022 rate shock.
+5. **Null ladder** — the same peaks judged against three nulls of increasing
+   realism (Gaussian i.i.d. → empirical shuffle → block bootstrap), with known
+   events (GFC, Volmageddon, COVID) as reference points. The survivor list
+   shrinks 18 → 5 → 1 as the null gets more honest.
 
 ## Limitations (read this first)
 
@@ -45,6 +64,12 @@ multiple-testing honesty of a particle-physics bump hunt.
   correlation-regime breaks need different statistics (future work).
 - Block bootstrap preserves short-range dependence but not long-memory effects;
   global p-values are approximate.
+
+- The global threshold is sensitive to the bootstrap block length: long blocks
+  let the null absorb genuine regime structure (signal contamination — the
+  sidebands swallowing the peak). The choice of b is a statement about what
+  counts as "the process" vs "an event"; we report the full sensitivity curve
+  rather than a single verdict.
 
 ## Project structure
 
