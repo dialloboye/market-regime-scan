@@ -1,7 +1,10 @@
 # Market Regime Scan — the look-elsewhere effect in finance
 
+![CI](https://github.com/dialloboye/market-regime-scan/actions/workflows/ci.yml/badge.svg)
 Detecting volatility regime changes in 26 years of multi-asset data — with the
 multiple-testing honesty of a particle-physics bump hunt.
+
+
 
 > **The premise.** Scan enough windows and you will always find a "significant"
 > regime change, exactly as a mass-spectrum scan always contains a local 3σ bump.
